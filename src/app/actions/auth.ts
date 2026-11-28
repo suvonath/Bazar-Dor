@@ -1,6 +1,7 @@
 "use server";
 
 import { APIError } from "better-auth";
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth, getSessionUser } from "@/lib/auth";
@@ -97,14 +98,6 @@ export async function socialSignInAction(formData: FormData) {
   redirect(url);
 }
 
-export async function signOutAction() {
-  await auth.api.signOut({
-    headers: await headers(),
-  });
-
-  redirect("/?toast=signout");
-}
-
 export async function updateProfileAction(formData: FormData) {
   const user = await getSessionUser();
 
@@ -126,6 +119,9 @@ export async function updateProfileAction(formData: FormData) {
   } catch {
     redirect("/profile?error=name");
   }
+
+  // Refresh the server-rendered header so the new name shows there too.
+  revalidatePath("/", "layout");
 
   redirect("/profile?toast=updated");
 }

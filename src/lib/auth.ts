@@ -10,11 +10,6 @@ const globalForMongo = globalThis as unknown as {
   mongoClient?: MongoClient;
 };
 
-/**
- * Creates (and caches) the Mongo client only when a connection string exists,
- * so `next build` never crashes when env vars are unavailable.
- * `MongoClient` itself connects lazily on first operation.
- */
 function getMongoClient(): MongoClient | undefined {
   const uri = process.env.MONGODB_URL;
 

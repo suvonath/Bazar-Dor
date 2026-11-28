@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import Navlinks from "./Navlinks";
 import MarqueeSection from "./MarqueeSection";
-import UserMenu from "./UserMenu";
+import UserInfo from "./UserInfo";
 import { getSessionUser } from "@/lib/auth";
 
 const BasketIcon = () => (
@@ -42,28 +42,13 @@ const Header = async () => {
             </span>
           </Link>
 
-          {user ? (
-            <UserMenu
-              name={user.name}
-              email={user.email}
-              image={user.image}
-            />
-          ) : (
-            <nav aria-label="Authentication" className="flex items-center gap-2">
-              <Link
-                href="/sign-in"
-                className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:text-green-700"
-              >
-                সাইন ইন
-              </Link>
-              <Link
-                href="/sign-up"
-                className="rounded-lg bg-green-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-green-800"
-              >
-                সাইন আপ
-              </Link>
-            </nav>
-          )}
+          <UserInfo
+            user={
+              user
+                ? { name: user.name, email: user.email, image: user.image }
+                : null
+            }
+          />
         </div>
       </div>
 

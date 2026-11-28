@@ -9,8 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@better-auth/mongo-adapter": "^1.7.27",
-    "better-auth": "^1.7.27",
+    "@better-auth/mongo-adapter": "^1.7.28",
+    "better-auth": "^1.7.28",
     "mongodb": "^7.9.1",
     "next": "16.4.6",
     "react": "19.3.0",
