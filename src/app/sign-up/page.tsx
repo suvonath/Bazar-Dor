@@ -77,9 +77,15 @@ export default function SignUpPage() {
           oauthError.message || "সোশ্যাল লগইন ব্যর্থ হয়েছে।"
         );
       }
-    } catch {
-      setError("কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।");
-    } finally {
+    } catch (err) {
+  console.error("Signup error:", err);
+
+  setError(
+    err instanceof Error
+      ? err.message
+      : "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+  );
+} finally {
       setLoading(false);
     }
   };
