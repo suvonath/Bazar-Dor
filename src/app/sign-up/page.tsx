@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -12,6 +11,7 @@ export default function SignUpPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Email and password signup
   const onSubmit = async (
@@ -22,15 +22,25 @@ export default function SignUpPage() {
     if (loading) return;
 
     setError("");
+
+    const formData = new FormData(e.currentTarget);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const password = String(formData.get("password") || "");
+    const confirmPassword = String(formData.get("confirmPassword") || "");
+
+    if (password !== confirmPassword) {
+      setError("পাসওয়ার্ড দুটি মেলেনি। আবার চেষ্টা করুন।");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const formData = new FormData(e.currentTarget);
-
       const user = {
-        name: String(formData.get("name") || "").trim(),
-        email: String(formData.get("email") || "").trim(),
-        password: String(formData.get("password") || ""),
+        name,
+        email,
+        password,
       };
 
       const { data, error: signUpError } =
@@ -78,14 +88,14 @@ export default function SignUpPage() {
         );
       }
     } catch (err) {
-  console.error("Signup error:", err);
+      console.error("Signup error:", err);
 
-  setError(
-    err instanceof Error
-      ? err.message
-      : "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।"
-  );
-} finally {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+      );
+    } finally {
       setLoading(false);
     }
   };
@@ -186,6 +196,41 @@ export default function SignUpPage() {
                 }
               >
                 {showPassword ? "লুকান" : "দেখুন"}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="confirmPassword"
+              className="block text-sm font-medium text-[#2d3530] mb-1.5"
+            >
+              পাসওয়ার্ড নিশ্চিত করুন
+            </label>
+
+            <div className="relative">
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type={showConfirmPassword ? "text" : "password"}
+                required
+                minLength={8}
+                autoComplete="new-password"
+                placeholder="আবার লিখুন"
+                className="w-full rounded-lg border border-[#d6ded6] bg-white px-3.5 py-2.5 pr-16 text-sm text-[#1f2937] placeholder-[#8c948e] focus:border-[#0d823b] focus:outline-none focus:ring-2 focus:ring-[#0d823b]/20 transition"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#0d823b] hover:underline cursor-pointer"
+                aria-label={
+                  showConfirmPassword
+                    ? "Hide confirm password"
+                    : "Show confirm password"
+                }
+              >
+                {showConfirmPassword ? "লুকান" : "দেখুন"}
               </button>
             </div>
           </div>
