@@ -42,7 +42,7 @@ export default async function ProfilePage() {
               </div>
             </div>
 
-            <SignOutButton variant="outline" />
+            <SignOutButton variant="outline" className="shrink-0" />
           </div>
         </div>
 

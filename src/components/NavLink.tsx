@@ -17,7 +17,7 @@ const NavLink = ({ href, icon, label }: NavLinkProps) => {
     <Link
       href={href}
       prefetch={false}
-      className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 transition-colors ${
+      className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] transition-colors sm:px-3 sm:text-sm ${
         active
           ? "bg-green-600 font-medium text-white"
           : "hover:text-green-700"

@@ -75,17 +75,17 @@ const UserMenu = ({ name, email, image }: UserMenuProps) => {
   }, [open]);
 
   return (
-    <div ref={menuRef} className="relative">
+    <div ref={menuRef} className="relative shrink-0">
       <button
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="ব্যবহারকারী মেনু"
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-2 rounded-lg p-1 pr-2 transition-colors hover:bg-gray-50"
+        className="flex max-w-[50vw] items-center gap-2 rounded-lg p-1 pr-2 transition-colors hover:bg-gray-50 sm:max-w-none"
       >
         <Avatar name={name} image={image} size="sm" />
-        <span className="max-w-40 truncate text-sm font-semibold text-gray-900">
+        <span className="truncate text-sm font-semibold text-gray-900">
           {name}
         </span>
         <ChevronDown open={open} />

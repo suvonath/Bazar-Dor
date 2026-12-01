@@ -19,10 +19,10 @@ interface UserInfoProps {
 const UserInfo = ({ user }: UserInfoProps) => {
   if (!user) {
     return (
-      <nav aria-label="Authentication" className="flex items-center gap-2">
+      <nav aria-label="Authentication" className="flex shrink-0 items-center gap-2">
         <Link
           href="/sign-in"
-          className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:text-green-700"
+          className="rounded-lg px-2 py-2 text-sm font-medium text-gray-700 transition-colors hover:text-green-700 sm:px-3"
         >
           সাইন ইন
         </Link>

@@ -34,7 +34,7 @@ const HomeHero = () => {
         width={315}
         height={263}
         preload
-        className="mx-auto h-auto w-full max-w-[240px]"
+        className="mx-auto h-auto w-full max-w-[200px] sm:max-w-[240px] md:max-w-[280px] lg:max-w-[315px]"
       />
     </section>
   );

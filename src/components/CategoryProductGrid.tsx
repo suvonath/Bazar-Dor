@@ -33,7 +33,7 @@ const CategoryProductGrid = ({ products }: { products: Product[] }) => {
 
   return (
     <>
-      <div className="flex items-center justify-end gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gray-200 bg-white px-3 py-3 sm:justify-end sm:px-4">
         <label htmlFor="sort" className="text-sm text-gray-500">
           সাজান:
         </label>
